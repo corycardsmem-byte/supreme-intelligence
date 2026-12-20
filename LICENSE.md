@@ -3,6 +3,8 @@
 
 **Copyright © 2026 Cory Michael Miller. All Rights Reserved.**
 
+**Proprietary — all rights reserved.** Access to or use of any content in this repository requires a separately signed license agreement. No license is granted by the mere availability of the files.
+
 **Author, Founder & Architect:** Cory Michael Miller  
 **Organization:** QuickPrompt Solutions™  
 **License:** Sovereign Authorship Enforced License™ (SAEL)  

@@ -22,10 +22,11 @@ Supreme Intelligence, the CRA specification, GAGP, and the Swervin' Curvin Frame
 
 ### Usage rights
 
-- Source code and implementation are open source and publicly available in this repository.
-- The CRA specification (`cra-symbolic-1.0`) is the formal authority for epistemic validity and may be referenced, implemented, and tested.
-- Modifications, forks, and derivative works must preserve attribution and versioned protocol references.
-- Commercial use requires explicit written agreement.
+- Source code and implementation are proprietary and made available for evaluation only by repository access or other express authorization.
+- The CRA specification (`cra-symbolic-1.0`) is protected intellectual property and may be referenced only within the terms of the [SAEL license](LICENSE.md).
+- Use, reproduction, modification, integration, redistribution, and derivative work require express written authorization.
+- Commercial use requires a separately signed commercial license agreement.
+- No implied license is granted by publication, repository availability, observation, or possession of any covered material.
 
 ## Core principles preserved across all layers
 
@@ -41,4 +42,4 @@ Supreme Intelligence, the CRA specification, GAGP, and the Swervin' Curvin Frame
 
 This codebase is maintained as a formal archive of research work. Every commit, test, and verification artifact is recorded and immutable. The repository serves both as an active development platform and as a historical record of the Supreme Intelligence architecture.
 
-Contributions, issues, and pull requests should maintain this commitment to evidence-based engineering and explicit attribution.
+Any authorized contribution, issue, or pull request remains subject to the signed agreement and the repository's proprietary license terms.

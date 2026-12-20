@@ -2,7 +2,16 @@
 
 > **A sovereign, evidence-governed, content-addressed intelligence system.**
 
+<div align="center">
+
+[Request commercial access](mailto:cmiller9851@gmail.com?subject=Supreme%20Intelligence%20Commercial%20Access)
+[View architecture](docs/architecture-overview.md)
+
+</div>
+
 A frontier intelligence platform built around source-grounded reasoning, provenance, formal verification, and trustworthy execution. Supreme Intelligence is designed to investigate, reason, propose, and synthesize while preserving uncertainty and historical accountability.
+
+> **Proprietary — all rights reserved.** Access to or use of this repository and its contents requires a separately signed license agreement. No license is granted by repository availability.
 
 ## Governing charter
 

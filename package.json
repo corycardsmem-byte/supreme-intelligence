@@ -8,6 +8,8 @@
     "dev:web": "npm --workspace apps/web run dev",
     "start:api": "npm --workspace apps/api start",
     "start:web": "npm --workspace apps/web start",
+    "acquisition:demo": "node scripts/acquisition_demo.mjs",
+    "acquisition:gates": "python3 scripts/verify_acquisition_gates.py",
     "test": "npm run test --workspaces --if-present"
   }
 }

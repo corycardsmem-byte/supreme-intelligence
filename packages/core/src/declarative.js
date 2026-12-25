@@ -74,6 +74,7 @@ export function executionResult(plan, output = {}) {
   const result = {
     schema: 'cra-execution-result-1',
     planHash: plan.contentHash,
+    status: output.status ?? 'PROPOSED',
     output,
     verification: output.verification ?? { result: 'UNKNOWN', reason: 'No verification artifact supplied.' },
     provenance: output.provenance ?? [],
@@ -85,4 +86,21 @@ export function executionResult(plan, output = {}) {
 export function capabilityRecord({ capability, implementation, sourceRepository = 'supreme-intelligence', sourceCommit = null, maturity = 'PROPOSED', tests = [], integrationStatus = 'unintegrated' }) {
   if (!MATURITY.includes(maturity)) throw new TypeError(`Invalid maturity: ${maturity}`);
   return freeze({ schema: 'cra-capability-record-1', capability, implementation, sourceRepository, sourceCommit, maturity, tests: list(tests), integrationStatus, contentHash: canonicalHash({ capability, implementation, sourceRepository, sourceCommit, maturity, tests: list(tests), integrationStatus }) });
+}
+
+export function orchestrateRequest({ message, sources = [] }) {
+  if (typeof message !== 'string' || !message.trim()) throw new TypeError('Message is required.');
+  const intent = defineIntent({
+    objective: message.trim(),
+    requiredEvidence: sources.length ? ['source-citation'] : [],
+    provenanceRequirements: { sources: sources.map((source) => source?.source || 'unknown') },
+    uncertaintyPolicy: 'preserve-unknown'
+  });
+  const plan = compileIntent(intent);
+  return freeze({
+    answer: 'No model or verified retrieval result was supplied.',
+    status: 'UNKNOWN',
+    intent,
+    plan
+  });
 }

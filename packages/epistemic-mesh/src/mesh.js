@@ -1,4 +1,4 @@
-import { CRA_SPEC, canonicalize, canonicalHash, normalizeTransition, verifyTransition } from './symbolic-spec.js';
+import { CRA_SPEC, CRA_STATE_COUNT, canonicalize, canonicalHash, normalizeTransition, verifyTransition } from './symbolic-spec.js';
 
 export const NODE_TYPES = Object.freeze({
   PROPOSITION: 'PROPOSITION', EVIDENCE: 'EVIDENCE', BOUNDARY: 'BOUNDARY',
@@ -182,6 +182,85 @@ export class EpistemicMesh {
   proofsFor(stateId) { return this.edgesTo(stateId, EDGE_TYPES.VERIFIED_BY).map((edge) => this.getNode(edge.source)); }
   descendantsOf(nodeId, limit = 10000) { const seen = new Set(); const queue = [nodeId]; while (queue.length && seen.size < limit) { const current = queue.shift(); for (const node of this.dependentsOf(current)) { if (!seen.has(node.id)) { seen.add(node.id); queue.push(node.id); } } } return [...seen].map((id) => this.getNode(id)); }
   snapshot() { return { nodes: this.store.allNodes(), edges: this.store.allEdges(), events: this.store.allEvents() }; }
+  get(id) { return this.store.getNode(id); }
+  put(node) { return this.store.putNode(node); }
+  link(source, target, relation, metadata = {}) { return this.createEdge(source, relation, target, metadata); }
+}
+
+export class Mesh extends EpistemicMesh {}
+
+export const declarativeProgram = Object.freeze({
+  name: 'cra-continuous-incremental',
+  version: '1',
+  specification: CRA_SPEC.version
+});
+
+export function node(type, payload, parents = []) {
+  return createNode(type, payload, parents);
+}
+
+export async function auditEvent(mesh, event = {}, program = declarativeProgram) {
+  if (!(mesh instanceof EpistemicMesh)) throw new TypeError('EpistemicMesh is required.');
+  if (!event || typeof event.proposition !== 'string' || !event.proposition.trim()) throw new TypeError('event.proposition is required.');
+  const propositionNode = mesh.createNode(NODE_TYPES.PROPOSITION, {
+    statement: event.proposition.trim(),
+    sourceReferences: Array.isArray(event.sourceReferences) ? event.sourceReferences : []
+  });
+  const boundaryNode = event.causal && event.causal !== 'Ø' ? mesh.createNode(NODE_TYPES.BOUNDARY, {
+    interventionSet: Array.isArray(event.interventionSet) ? event.interventionSet : [],
+    domain: event.domain ?? 'unspecified',
+    observationWindow: event.observationWindow ?? 'unspecified',
+    scope: event.scope ?? {}
+  }) : null;
+  const verification = await verifyTransition({
+    proposition: event.proposition,
+    provenance: event.provenance ?? 'P0',
+    evidence: event.evidence ?? 'Unverified',
+    causal: event.causal && CRA_SPEC.stateSpace.C.includes(event.causal) ? event.causal : 'Presumed',
+    boundary: boundaryNode ? 'B1' : 'Ø',
+    causalApplicable: boundaryNode ? true : false
+  });
+  const proof = mesh.createNode(NODE_TYPES.PROOF_ARTIFACT, {
+    result: verification.result,
+    proofHash: verification.proofHash,
+    specification: CRA_SPEC.version,
+    program: program.version
+  }, [propositionNode.id, ...(boundaryNode ? [boundaryNode.id] : [])]);
+  const state = mesh.createNode(NODE_TYPES.STATE_VECTOR, {
+    propositionId: propositionNode.id,
+    specification: CRA_SPEC.version,
+    provenance: verification.normalizedTransition.provenance,
+    evidence: verification.normalizedTransition.evidence,
+    causal: verification.normalizedTransition.causalApplicable === false ? CRA_SPEC.causalNotApplicable : verification.normalizedTransition.causal,
+    boundaryId: boundaryNode?.id ?? null,
+    dependencyHashes: [],
+    verificationId: proof.id,
+    creationEventId: null
+  }, [propositionNode.id, ...(boundaryNode ? [boundaryNode.id] : [])]);
+  mesh.createEdge(proof.id, EDGE_TYPES.VERIFIED_BY, state.id);
+  if (boundaryNode) mesh.createEdge(propositionNode.id, EDGE_TYPES.EVALUATED_UNDER, boundaryNode.id);
+  return { program, proof, state };
+}
+
+export async function propagate(mesh, nodeId, reason = null) {
+  if (!(mesh instanceof EpistemicMesh)) throw new TypeError('EpistemicMesh is required.');
+  if (!mesh.get(nodeId)) throw new TypeError('Known nodeId is required.');
+  const records = mesh.descendantsOf(nodeId).map((node) => ({
+    nodeId: node.id,
+    reason: reason ?? 'No reason supplied.',
+    superseded: false
+  }));
+  return records;
+}
+
+export function optimize(program, telemetry = {}) {
+  const current = program && typeof program.version === 'string' ? program.version : '1';
+  return Object.freeze({
+    name: program?.name ?? declarativeProgram.name,
+    version: String(Number.parseInt(current, 10) + 1),
+    specification: CRA_SPEC.version,
+    telemetry: Object.freeze({ ...telemetry })
+  });
 }
 
 export async function commitVerifiedState(mesh, { propositionNode, evidenceNode, boundaryNode, transition, verification, previousState = null }) {

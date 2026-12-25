@@ -154,6 +154,7 @@ def main():
     buyout_ready = all(gate["status"] == "PASS" for gate in gates.values())
     report = {
         "BUYOUT_READY": buyout_ready,
+        "ACQUISITION_CLOSED": False,
         "acquisition_readiness": "PARTIAL",
         "supreme_head": subprocess.run(
             ["git", "rev-parse", "HEAD"],

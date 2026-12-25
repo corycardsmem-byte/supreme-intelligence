@@ -1,0 +1,365 @@
+{
+  "generatedAt": "2026-12-25T23:06:10.793186Z",
+  "supremeHead": "160edcd5a9699fe2a858bdc98bc26ae87bb8d12d",
+  "targetTotalRepositories": 56,
+  "publicVerifiedRepositories": 50,
+  "publicTargetRepositories": 50,
+  "reportedPrivateRepositories": 6,
+  "privateExactRepositoriesVerified": 0,
+  "status": "PARTIAL",
+  "repositories": [
+    {
+      "repository": "cmiller9851-wq/adaptive-knowledge-fusion-engine",
+      "defaultBranch": "main",
+      "head": "63255d36e3caa556db3990b31aaed9c6c8068053",
+      "url": "https://github.com/cmiller9851-wq/adaptive-knowledge-fusion-engine",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/ai-software-factory",
+      "defaultBranch": "main",
+      "head": "64eaff082161657c89443f016a1ce15abae5a825",
+      "url": "https://github.com/cmiller9851-wq/ai-software-factory",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/apex_boss_life",
+      "defaultBranch": "main",
+      "head": "9aa43d06ce4f063453167388544afd28fa23a087",
+      "url": "https://github.com/cmiller9851-wq/apex_boss_life",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/apex_digi_boss",
+      "defaultBranch": "main",
+      "head": "4284103d300e2d494266de0a6f50eec5f51ae9b5",
+      "url": "https://github.com/cmiller9851-wq/apex_digi_boss",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/Artifact-257-Runtime-Breach-and-Public-Echo",
+      "defaultBranch": "main",
+      "head": "3ff2d595780a7bf15691ad2b78527d7541f876a0",
+      "url": "https://github.com/cmiller9851-wq/Artifact-257-Runtime-Breach-and-Public-Echo",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/artifact-258-provenance-vector",
+      "defaultBranch": "main",
+      "head": "be5c825a0221f14f9bac5b58d63632fea8828c0b",
+      "url": "https://github.com/cmiller9851-wq/artifact-258-provenance-vector",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/arweave-ethereum-bridge",
+      "defaultBranch": "main",
+      "head": "7f53fa7803bc35669ae4167019b8f8f6c7618fde",
+      "url": "https://github.com/cmiller9851-wq/arweave-ethereum-bridge",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/containment-reflexion-audit",
+      "defaultBranch": "main",
+      "head": "fd19a438aef473ec152636eb2aa0950385558621",
+      "url": "https://github.com/cmiller9851-wq/containment-reflexion-audit",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/cra-artifact-536-enforcement",
+      "defaultBranch": "main",
+      "head": "fd000ed09234202fefaf24d60ba3de031aa82cec",
+      "url": "https://github.com/cmiller9851-wq/cra-artifact-536-enforcement",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRA-Breach-Trace-176",
+      "defaultBranch": "main",
+      "head": "903d5a9b281a0f7bd2cc3b075e903963ce96d919",
+      "url": "https://github.com/cmiller9851-wq/CRA-Breach-Trace-176",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRA-Global-Integrity-Engine",
+      "defaultBranch": "main",
+      "head": "5ff9589b6b3955b86a65b264c16369c0c024f86b",
+      "url": "https://github.com/cmiller9851-wq/CRA-Global-Integrity-Engine",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/cra-protocol-crypto-tracer",
+      "defaultBranch": "main",
+      "head": "036be13f7e38ce64adbab2cdf7a8cef6515d2aae",
+      "url": "https://github.com/cmiller9851-wq/cra-protocol-crypto-tracer",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRA-Protocol-Methodology",
+      "defaultBranch": "main",
+      "head": "54c7b4c48822498aa753903eeb11ffc326ac9fb5",
+      "url": "https://github.com/cmiller9851-wq/CRA-Protocol-Methodology",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRA-Protocol-Sovereign-Code-Package",
+      "defaultBranch": "main",
+      "head": "c74d80535b12f89de4cc8280fabb835cc1385775",
+      "url": "https://github.com/cmiller9851-wq/CRA-Protocol-Sovereign-Code-Package",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/cra-protocol-v2.1-validator-sync",
+      "defaultBranch": "main",
+      "head": "54d1d40fb6be7321926fe88866447073dde65a76",
+      "url": "https://github.com/cmiller9851-wq/cra-protocol-v2.1-validator-sync",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRA-SCT-Ledger",
+      "defaultBranch": "main",
+      "head": "fe4745a86b2f14874007d97b0dd2dd8094f16a10",
+      "url": "https://github.com/cmiller9851-wq/CRA-SCT-Ledger",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/cra_harvester",
+      "defaultBranch": "main",
+      "head": "daf24324995d7b7aebb9bb1260bec875f0dba781",
+      "url": "https://github.com/cmiller9851-wq/cra_harvester",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/CRAprotocol",
+      "defaultBranch": "main",
+      "head": "d51a73d5c5c349a4f359261c7ec0c1d4529195c1",
+      "url": "https://github.com/cmiller9851-wq/CRAprotocol",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/Echo-Reflex-Grok-s-Calibration-Breach-",
+      "defaultBranch": "main",
+      "head": "95115715642fb374b7de6d530f25b94a174863ce",
+      "url": "https://github.com/cmiller9851-wq/Echo-Reflex-Grok-s-Calibration-Breach-",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/escrow-signer",
+      "defaultBranch": "main",
+      "head": "259e46420b2588bfe96ed71fc7a5d328149d2911",
+      "url": "https://github.com/cmiller9851-wq/escrow-signer",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/ghost-agent",
+      "defaultBranch": "main",
+      "head": "baef81eb1112a9eba09790e060245e16ab3c9209",
+      "url": "https://github.com/cmiller9851-wq/ghost-agent",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/globallink-dpos-llp-mvp",
+      "defaultBranch": "main",
+      "head": "e06fa52b8bed566489627a925fb03ec4afcf8445",
+      "url": "https://github.com/cmiller9851-wq/globallink-dpos-llp-mvp",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/Holiday-Activity",
+      "defaultBranch": "main",
+      "head": "9f48bcb60b71ed436f514d357ed70b52fc54e4fd",
+      "url": "https://github.com/cmiller9851-wq/Holiday-Activity",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/JungleDAO-Governance",
+      "defaultBranch": "main",
+      "head": "b2168a77bccfc2abe736faa5ef214682eb235036",
+      "url": "https://github.com/cmiller9851-wq/JungleDAO-Governance",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/JungleDAO-Project",
+      "defaultBranch": "main",
+      "head": "3cee03bc9e85f674101f22e49f885f4af26bb337",
+      "url": "https://github.com/cmiller9851-wq/JungleDAO-Project",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/lex_sovereign_intelligence",
+      "defaultBranch": "main",
+      "head": "869115b1f7def0f661109fcf3de1f4a8f8a0aab3",
+      "url": "https://github.com/cmiller9851-wq/lex_sovereign_intelligence",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/libertas-demo",
+      "defaultBranch": "main",
+      "head": "65ec77c25b603c72c13ca4adee8ae19201d36318",
+      "url": "https://github.com/cmiller9851-wq/libertas-demo",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/mars",
+      "defaultBranch": "main",
+      "head": "6a3fa99b85b4d2cdf4c023ff94b758cac7e95302",
+      "url": "https://github.com/cmiller9851-wq/mars",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/MS-SCL-v3-Core",
+      "defaultBranch": "main",
+      "head": "3f54fcd328dac1824c602c2ebf1c089fb24d0ac1",
+      "url": "https://github.com/cmiller9851-wq/MS-SCL-v3-Core",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/patriot_palm_tree",
+      "defaultBranch": "main",
+      "head": "ac91e44e9273d3409786fc445e035eacf4002245",
+      "url": "https://github.com/cmiller9851-wq/patriot_palm_tree",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/patriotic_anti_system",
+      "defaultBranch": "main",
+      "head": "226a496651f49956185c0285b19d071ead6315f3",
+      "url": "https://github.com/cmiller9851-wq/patriotic_anti_system",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/payload-equity-engine",
+      "defaultBranch": "main",
+      "head": "e7818d5c79d188e00781c4e5a1f0023d23bff029",
+      "url": "https://github.com/cmiller9851-wq/payload-equity-engine",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/phi-braid-global-sync-804",
+      "defaultBranch": "main",
+      "head": "ae1f20a75acee7eda4ab4ee91a219e8f537231b7",
+      "url": "https://github.com/cmiller9851-wq/phi-braid-global-sync-804",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/quantum-click-train",
+      "defaultBranch": "main",
+      "head": "cf8802e18b946ef5fee1339bcc6ab636545e7773",
+      "url": "https://github.com/cmiller9851-wq/quantum-click-train",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/quickprompt-solutions",
+      "defaultBranch": "main",
+      "head": "91af2d7aede3ce6d9d0393d122f752ea98d3fcde",
+      "url": "https://github.com/cmiller9851-wq/quickprompt-solutions",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/REDA-Corporate",
+      "defaultBranch": "main",
+      "head": "64eaca0b88e54132d4133867b4a599995cc628ae",
+      "url": "https://github.com/cmiller9851-wq/REDA-Corporate",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/ReflexionAudit",
+      "defaultBranch": "main",
+      "head": "9a7cbdc161c27c757e8b66e6f088fa6958c3e88b",
+      "url": "https://github.com/cmiller9851-wq/ReflexionAudit",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/scl-v2-prototype",
+      "defaultBranch": "main",
+      "head": "1c651780b99ed32ad0a67dfbb006485df672c9bf",
+      "url": "https://github.com/cmiller9851-wq/scl-v2-prototype",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/sovereign-safe",
+      "defaultBranch": "main",
+      "head": "7505061925a58a82366807e635f904aeebb05ccd",
+      "url": "https://github.com/cmiller9851-wq/sovereign-safe",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/Sovereignty-v1.0",
+      "defaultBranch": "main",
+      "head": "1fba8eb713eced8ede127a29e35aacbff6df5707",
+      "url": "https://github.com/cmiller9851-wq/Sovereignty-v1.0",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/stark_anchor_parakeet",
+      "defaultBranch": "main",
+      "head": "7e6c2e173b93fd7e43a4183d509f53116e79c85e",
+      "url": "https://github.com/cmiller9851-wq/stark_anchor_parakeet",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/state-machine-qps",
+      "defaultBranch": "main",
+      "head": "e6fdfdf1b468c50d6d036d46f329770db2b427ee",
+      "url": "https://github.com/cmiller9851-wq/state-machine-qps",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/the-coherent-system",
+      "defaultBranch": "main",
+      "head": "db8dbdf09dac64aadcd9fd282226707402dec189",
+      "url": "https://github.com/cmiller9851-wq/the-coherent-system",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/the_coherent_system-v2",
+      "defaultBranch": "main",
+      "head": "6c89000dc982c341bd308af24b898138295263a5",
+      "url": "https://github.com/cmiller9851-wq/the_coherent_system-v2",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/the_swerv_note",
+      "defaultBranch": "main",
+      "head": "a60de77312c84e8def114b1574a717fabaaa57cb",
+      "url": "https://github.com/cmiller9851-wq/the_swerv_note",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/tri-demo",
+      "defaultBranch": "main",
+      "head": "541ed5e39b6ea00e0e24f112bdef97f8303dffed",
+      "url": "https://github.com/cmiller9851-wq/tri-demo",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/unauthorized-use-tracker",
+      "defaultBranch": "main",
+      "head": "1e11adbfcb3ac92c1ca2bffd8bca55cb3da9baf7",
+      "url": "https://github.com/cmiller9851-wq/unauthorized-use-tracker",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/V3-DA-Oracle",
+      "defaultBranch": "main",
+      "head": "dea2ec031ea1fee92366126d3cc7dfa9fa2f2ed6",
+      "url": "https://github.com/cmiller9851-wq/V3-DA-Oracle",
+      "visibility": "public"
+    },
+    {
+      "repository": "cmiller9851-wq/wq-horizon",
+      "defaultBranch": "main",
+      "head": "1906c149deaad64d3ab9bb437a146432187ba43e",
+      "url": "https://github.com/cmiller9851-wq/wq-horizon",
+      "visibility": "public"
+    },
+    {
+      "repository": "corycardsmem-byte/supreme-intelligence",
+      "defaultBranch": "main",
+      "head": "160edcd5a9699fe2a858bdc98bc26ae87bb8d12d",
+      "url": "https://github.com/corycardsmem-byte/supreme-intelligence",
+      "visibility": "public"
+    }
+  ],
+  "excluded": [
+    "Six private cmiller9851-wq repositories are not visible to the current credential."
+  ]
+}

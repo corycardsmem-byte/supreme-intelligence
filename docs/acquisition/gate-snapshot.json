@@ -1,0 +1,76 @@
+{
+  "BUYOUT_READY": false,
+  "ACQUISITION_CLOSED": false,
+  "acquisition_readiness": "PARTIAL",
+  "supreme_head": "160edcd5a9699fe2a858bdc98bc26ae87bb8d12d",
+  "gates": {
+    "portfolio_registry": {
+      "status": "BLOCKED",
+      "evidence": "50 public repositories are source-visible; six private repositories and the 56th exact inventory remain unverified."
+    },
+    "ip_ownership": {
+      "status": "BLOCKED",
+      "evidence": "LICENSE.md exists, but signed assignment, contractor, contributor, title, trademark, and patent evidence is not present."
+    },
+    "license_transferability": {
+      "status": "BLOCKED",
+      "evidence": "A proprietary LICENSE.md exists, but no repository-level assignment matrix or signed license-transfer instrument is present."
+    },
+    "reproducible_build": {
+      "status": "PARTIAL",
+      "evidence": "package-lock.json exists and the staged workflow pins checkout and setup-node SHAs; signed release evidence is absent."
+    },
+    "production_functionality": {
+      "status": "BLOCKED",
+      "evidence": "Workspace tests pass locally, but live production deployment and independent endpoint/database verification are not established."
+    },
+    "security_controls": {
+      "status": "PARTIAL",
+      "evidence": "Pinned CI actions, secret scan patterns, test suite, and least-privilege read permissions exist locally; external scans and live configuration remain unverified."
+    },
+    "financial_statements": {
+      "status": "BLOCKED",
+      "evidence": "No recognized financial evidence file was found."
+    },
+    "asset_transfer": {
+      "status": "BLOCKED",
+      "evidence": "Acquisition documents exist locally; infrastructure, credential, account, and repository transfer procedures are not executed or signed off."
+    },
+    "buyer_engagement": {
+      "status": "BLOCKED",
+      "evidence": "No authenticated buyer inquiry, NDA, LOI, or signed agreement is present in the staged repository evidence."
+    },
+    "signed_agreement": {
+      "status": "BLOCKED",
+      "evidence": "No signed purchase or asset-transfer agreement is present."
+    },
+    "github_ci": {
+      "status": "BLOCKED",
+      "evidence": "No GitHub check-runs reported for HEAD 160edcd5a969."
+    },
+    "clean_release_candidate": {
+      "status": "BLOCKED",
+      "evidence": "Staged changes are intentionally uncommitted"
+    },
+    "local_tests": {
+      "status": "BLOCKED",
+      "evidence": "npm test did not complete successfully"
+    }
+  },
+  "not_evidence": [
+    "A passing local test",
+    "A pinned action",
+    "A lockfile",
+    "A blockchain anchor",
+    "A checkout link",
+    "A Vercel or Koyeb status",
+    "A repository license"
+  ],
+  "publicRepositoryPins": {
+    "verified": 50,
+    "target": 50,
+    "privateReported": 6,
+    "privateVerified": 0,
+    "status": "PARTIAL"
+  }
+}

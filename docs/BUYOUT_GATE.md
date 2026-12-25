@@ -2,6 +2,12 @@
 
 `BUYOUT_READY = false`
 
+`ACQUISITION_CLOSED = false`
+
+The exact acquisition snapshot is generated at
+`docs/acquisition/gate-snapshot.json`. It must remain false until all required
+primary evidence gates pass.
+
 ## Independent gate evidence
 
 | Gate | Independent result |

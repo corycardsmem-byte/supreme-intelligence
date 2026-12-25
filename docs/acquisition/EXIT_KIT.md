@@ -1,6 +1,6 @@
 # Acquisition Exit Kit
 
-**Supreme exact HEAD:** `160edcd5a9699fe2a858bdc98bc26ae87bb8d12d`
+**Supreme exact HEAD:** `4993456e656f5e2f79bd363a47073c10075526c5`
 
 ## Transfer perimeter
 

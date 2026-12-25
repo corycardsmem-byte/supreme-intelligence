@@ -2,7 +2,7 @@
   "BUYOUT_READY": false,
   "ACQUISITION_CLOSED": false,
   "acquisition_readiness": "PARTIAL",
-  "supreme_head": "160edcd5a9699fe2a858bdc98bc26ae87bb8d12d",
+  "supreme_head": "4993456e656f5e2f79bd363a47073c10075526c5",
   "gates": {
     "portfolio_registry": {
       "status": "BLOCKED",
@@ -46,15 +46,15 @@
     },
     "github_ci": {
       "status": "BLOCKED",
-      "evidence": "No GitHub check-runs reported for HEAD 160edcd5a969."
+      "evidence": "No GitHub check-runs reported for HEAD 4993456e656f."
     },
     "clean_release_candidate": {
       "status": "BLOCKED",
       "evidence": "Staged changes are intentionally uncommitted"
     },
     "local_tests": {
-      "status": "BLOCKED",
-      "evidence": "npm test did not complete successfully"
+      "status": "PASS",
+      "evidence": "npm test completed successfully"
     }
   },
   "not_evidence": [

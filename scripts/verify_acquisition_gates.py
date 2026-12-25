@@ -37,17 +37,64 @@ def npm_test_passed():
     return result.returncode == 0
 
 
-def main():
-    financial = quickprompt_evidence()
-    financial_effect = financial.get("financial_effect", {}) if financial else {}
-    git_status = subprocess.run(
-        ["git", "status", "--porcelain"],
+def git_output(*args):
+    result = subprocess.run(
+        ["git", *args],
         cwd=ROOT,
         capture_output=True,
         text=True,
         check=False,
     )
-    clean_release_candidate = git_status.stdout.strip() == ""
+    return result.stdout.strip()
+
+
+def github_check_runs(head_sha):
+    if not shutil.which("gh"):
+        return None
+    remote = git_output("remote", "get-url", "origin")
+    if not remote.endswith(".git"):
+        remote += ".git"
+    marker = "github.com/"
+    if marker not in remote:
+        return None
+    repo = remote.split(marker, 1)[1].removesuffix(".git")
+    result = subprocess.run(
+        ["gh", "api", f"repos/{repo}/commits/{head_sha}/check-runs", "--paginate"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        return None
+    try:
+        return json.loads(result.stdout)
+    except json.JSONDecodeError:
+        return None
+
+
+def main():
+    financial = quickprompt_evidence()
+    financial_effect = financial.get("financial_effect", {}) if financial else {}
+    git_status = git_output("status", "--porcelain")
+    head_sha = git_output("rev-parse", "HEAD")
+    clean_release_candidate = git_status == ""
+    license_exists = file_exists("LICENSE.md")
+    check_runs = github_check_runs(head_sha)
+    if check_runs is None:
+        ci_status = "BLOCKED"
+        ci_evidence = "GitHub check-run evidence is unavailable."
+    else:
+        runs = check_runs.get("check_runs", []) if isinstance(check_runs, dict) else []
+        if runs and all(run.get("conclusion") == "success" for run in runs):
+            ci_status = "PASS"
+            ci_evidence = f"All {len(runs)} GitHub check-runs passed for HEAD {head_sha[:12]}."
+        elif runs:
+            ci_status = "BLOCKED"
+            ci_evidence = f"{len(runs)} GitHub check-runs reported for HEAD {head_sha[:12]}, but not all passed."
+        else:
+            ci_status = "BLOCKED"
+            ci_evidence = f"No GitHub check-runs reported for HEAD {head_sha[:12]}."
 
     gates = {
         "portfolio_registry": {
@@ -56,11 +103,11 @@ def main():
         },
         "ip_ownership": {
             "status": "BLOCKED",
-            "evidence": "License.md exists, but signed assignment, contractor, contributor, title, trademark, and patent evidence is not present.",
+            "evidence": "LICENSE.md exists, but signed assignment, contractor, contributor, title, trademark, and patent evidence is not present." if license_exists else "LICENSE.md is missing; signed assignment, contributor, title, trademark, and patent evidence is also not present.",
         },
         "license_transferability": {
             "status": "BLOCKED",
-            "evidence": "A proprietary License.md exists, but no repository-level assignment matrix or signed license-transfer instrument is present.",
+            "evidence": "A proprietary LICENSE.md exists, but no repository-level assignment matrix or signed license-transfer instrument is present." if license_exists else "LICENSE.md is missing and no repository-level assignment matrix or signed license-transfer instrument is present.",
         },
         "reproducible_build": {
             "status": "PARTIAL",
@@ -90,6 +137,10 @@ def main():
             "status": "BLOCKED",
             "evidence": "No signed purchase or asset-transfer agreement is present.",
         },
+        "github_ci": {
+            "status": ci_status,
+            "evidence": ci_evidence,
+        },
         "clean_release_candidate": {
             "status": "BLOCKED" if not clean_release_candidate else "PARTIAL",
             "evidence": "Staged changes are intentionally uncommitted" if not clean_release_candidate else "Candidate worktree is clean",
@@ -100,7 +151,6 @@ def main():
         },
     }
 
-    passed = all(gate["status"] in ("PASS", "PARTIAL") for gate in gates.values())
     buyout_ready = all(gate["status"] == "PASS" for gate in gates.values())
     report = {
         "BUYOUT_READY": buyout_ready,
@@ -124,7 +174,7 @@ def main():
         ],
     }
     print(json.dumps(report, indent=2))
-    return 0 if passed and not buyout_ready else 2
+    return 0 if buyout_ready else 2
 
 
 if __name__ == "__main__":

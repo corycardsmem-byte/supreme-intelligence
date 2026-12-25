@@ -51,7 +51,7 @@ export class AtlasFrontierPacket {
     this.atlasValidationResult = input.atlasValidationResult ?? 'UNKNOWN';
     this.modelMetadata = input.modelMetadata ?? {};
     this.runtimeMetadata = input.runtimeMetadata ?? {};
-    this.timestamp = input.timestamp ?? new Date().toISOString();
+    this.timestamp = input.timestamp ?? null;
     
     // Content hash must be computed after all fields are normalized
     const canonical = {
@@ -90,7 +90,7 @@ export class SupremeVerificationResult {
     this.proofArtifactHash = input.proofArtifactHash ?? null;
     this.graphExecutionHash = input.graphExecutionHash ?? null;
     this.constraintViolations = Array.isArray(input.constraintViolations) ? input.constraintViolations.map(String) : [];
-    this.timestamp = input.timestamp ?? new Date().toISOString();
+    this.timestamp = input.timestamp ?? null;
     
     const canonical = {
       schema: this.schema,
@@ -122,7 +122,7 @@ export class BinaryFrontierDecision {
     this.supremeResultHash = supremeResult.resultHash;
     this.requestId = atlasPacket.requestId;
     this.intentHash = atlasPacket.intentHash;
-    this.timestamp = input.timestamp ?? new Date().toISOString();
+    this.timestamp = input.timestamp ?? null;
     this.status = null;
     this.rejectionReasons = [];
     this.authorizedCommit = false;

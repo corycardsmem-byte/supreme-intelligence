@@ -5,7 +5,7 @@ Subscriptions and monetization are designed to connect to the owner's Stripe acc
 ## Required environment variables
 
 ```bash
-STRIPE_SECRET_KEY=sk_live_or_test_...
+STRIPE_SECRET_KEY=<provided-in-approved-secret-store>
 STRIPE_WEBHOOK_SECRET=whsec_...
 PUBLIC_APP_URL=https://your-production-domain.example
 ```

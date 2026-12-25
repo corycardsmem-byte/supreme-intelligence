@@ -11,7 +11,7 @@ export async function ingestCRA(req, res) {
     if (!valid.length) return res.status(400).json({ error: 'events must contain proposition strings' });
     const audits = [];
     for (const event of valid) audits.push(await auditEvent(craMesh, event, activeProgram));
-    const telemetry = { total: audits.length, sat: audits.filter((a) => a.proof.payload.status === 'SAT').length };
+    const telemetry = { total: audits.length, sat: audits.filter((a) => a.proof.payload.result === 'SAT').length };
     activeProgram = optimize(activeProgram, telemetry);
     return res.status(202).json({ accepted: audits.length, program: activeProgram, audits, mesh: craMesh.snapshot() });
   } catch (error) { return res.status(500).json({ error: 'CRA execution failed', detail: error.message }); }
